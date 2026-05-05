@@ -34,9 +34,9 @@ If `pause: true` was set, it is converted to `state: paused`.
 ** Removes `.spec.connectCluster`, `.spec.clusters`, `.spec.mirrors[].sourceCluster`, and `.spec.mirrors[].targetCluster`.
 ** Configures the target and sources using `.spec.target` and `.spec.mirrors[].source`.
 * Adds the following required properties and sets them from existing configuration or default values:
-** `.spec.groupId`: set from `.spec.config.group.id`, or default to `connect-cluster`.
-** `.spec.configStorageTopic`: set from `.spec.config.config.storage.topic`, or default to `connect-cluster-configs`.
-** `.spec.offsetStorageTopic`: set from `.spec.config.offset.storage.topic`, or default to `connect-cluster-offsets`.
-** `.spec.statusStorageTopic`: set from `.spec.config.status.storage.topic`, or default to `connect-cluster-status`.
+** `.spec.target.groupId`: set from `.spec.clusters[].config.group.id` of the target cluster, or default to `connect-cluster`.
+** `.spec.target.configStorageTopic`: set from `.spec.clusters[].config.config.storage.topic` of the target cluster, or default to `connect-cluster-configs`.
+** `.spec.target.offsetStorageTopic`: set from `.spec.clusters[].config.offset.storage.topic` of the target cluster, or default to `connect-cluster-offsets`.
+** `.spec.target.statusStorageTopic`: set from `.spec.clusters[].config.status.storage.topic` of the target cluster, or default to `connect-cluster-status`.
 
 NOTE: After setting the target-side properties, remove the corresponding entries from the target `config`.
